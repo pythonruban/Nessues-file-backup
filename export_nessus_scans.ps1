@@ -13,8 +13,8 @@ public class TrustAllCertsPolicy : ICertificatePolicy {
 [System.Net.ServicePointManager]::CertificatePolicy = New-Object TrustAllCertsPolicy
 
 # Your Nessus API keys — replace with your actual keys
-$accessKey = "79a79ce485f0e3a86167f2ae24cd051ed2fbb93471601f394f61a92d28ba7b94"
-$secretKey = "864cdd7fea0355e7e4ce9c9e5471e1ae6b7310678324745a210ed54bce3e1799"
+$accessKey = ""
+$secretKey = ""
 
 $headers = @{ "X-ApiKeys" = "accessKey=$accessKey; secretKey=$secretKey" }
 
@@ -63,7 +63,7 @@ foreach ($scan in $scans.scans) {
 }
 
 # Destination folder for ZIP file
-$zipFolder = "C:\Users\ruban\OneDrive - DigitalTrack Solutions Private Limited\clients\Mawrid"
+$zipFolder = "C:\Users\xyz/zxy"
 if (-not (Test-Path $zipFolder)) {
     New-Item -ItemType Directory -Path $zipFolder | Out-Null
 }
@@ -77,3 +77,4 @@ Compress-Archive -Path "$tempFolder\*.nessus" -DestinationPath $zipPath -Force
 
 Write-Host "✅ All scans downloaded and zipped successfully!"
 Write-Host "ZIP file location: $zipPath"
+
